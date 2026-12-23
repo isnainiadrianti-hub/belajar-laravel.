@@ -9,8 +9,16 @@
 <body>
     <nav>
         <a href="{{ route('dashboard') }}">Dashboard</a> |
-        <a href="{{ route('surat-masuk.index') }}">Surat Masuk</a>
+        <a href="{{ route('surat-masuk.index') }}">Surat Masuk</a> |
         <a href="{{ route('surat-keluar.index') }}">Surat Keluar</a>
+
+        @auth
+            | Masuk sebagai: {{ auth()->user()->name }}
+            <form action="{{ route('logout') }}" method="POST" style="display:inline">
+                @csrf
+                <button type="submit">Keluar</button>
+            </form>
+        @endauth
     </nav>
     <hr>
     <main>@yield('content')</main>
