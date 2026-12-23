@@ -2,10 +2,21 @@
 @section('title', 'Detail Surat Masuk')
 @section('content')
 <h1>Detail Surat Masuk</h1>
-<p><strong>Nomor:</strong> {{ $surat->nomor_surat }}</p>
+
+<p><strong>Nomor Surat:</strong> {{ $surat->nomor_surat }}</p>
 <p><strong>Tanggal:</strong> {{ $surat->tanggal }}</p>
 <p><strong>Pengirim:</strong> {{ $surat->pengirim }}</p>
 <p><strong>Perihal:</strong> {{ $surat->perihal }}</p>
 <p><strong>Keterangan:</strong> {{ $surat->keterangan ?? '-' }}</p>
-<a href="{{ route('surat-masuk.index') }}">Kembali ke daftar</a>
+<p><strong>Kategori:</strong> {{ $surat->category?->nama ?? 'Tanpa kategori' }}</p>
+
+@if ($surat->lampiran)
+    <p><strong>Lampiran:</strong>
+        <a href="{{ asset('storage/' . $surat->lampiran) }}" target="_blank" rel="noopener">
+            Lihat lampiran
+        </a>
+    </p>
+@endif
+
+<p><a href="{{ route('surat-masuk.index') }}">&laquo; Kembali ke daftar</a></p>
 @endsection
